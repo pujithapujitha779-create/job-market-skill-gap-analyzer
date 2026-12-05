@@ -82,13 +82,17 @@ elif page == "Skills in demand":
     st.dataframe(data.head(top_n), hide_index=True)
 
 elif page == "Salary":
-    st.subheader("Average salary by role (LPA)")
-    sal = an.salary_by_role(df)
-    bar(sal.dropna(subset=["avg_salary"]), "role", "avg_salary")
-    st.dataframe(sal, hide_index=True)
-    st.subheader("Average salary by experience level (LPA)")
-    lv = an.salary_by_level(df)
-    bar(lv.dropna(subset=["avg_salary"]), "experience_level", "avg_salary")
+    if df["salary_lpa"].notna().sum() == 0:
+        st.info("This dataset has no salary information, so salary charts are not available. "
+                "Load a dataset that includes salaries to see them here.")
+    else:
+        st.subheader("Average salary by role (LPA)")
+        sal = an.salary_by_role(df)
+        bar(sal.dropna(subset=["avg_salary"]), "role", "avg_salary")
+        st.dataframe(sal, hide_index=True)
+        st.subheader("Average salary by experience level (LPA)")
+        lv = an.salary_by_level(df)
+        bar(lv.dropna(subset=["avg_salary"]), "experience_level", "avg_salary")
 
 elif page == "Locations":
     st.subheader("Job postings by city")
