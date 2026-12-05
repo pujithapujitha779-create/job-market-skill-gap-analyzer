@@ -1,0 +1,739 @@
+{
+ "meta": {
+  "source": "Synthetic sample data (not real statistics)",
+  "generated": "2026-12-05",
+  "rows": 7844
+ },
+ "kpis": {
+  "postings": 7844,
+  "companies": 160,
+  "roles": 6,
+  "cities": 9,
+  "avg_salary_lpa": 10.7
+ },
+ "roles": [
+  "Data Analyst",
+  "Business Analyst",
+  "Data Scientist",
+  "BI Developer",
+  "Data Engineer",
+  "Machine Learning Engineer"
+ ],
+ "all_skills": [
+  "SQL",
+  "Python",
+  "Excel",
+  "Power BI",
+  "Statistics",
+  "Data Visualization",
+  "Communication",
+  "Tableau",
+  "Pandas",
+  "Machine Learning",
+  "ETL",
+  "Git",
+  "Power Query",
+  "AWS",
+  "DAX",
+  "Scikit-learn",
+  "Data Warehousing",
+  "Deep Learning",
+  "Generative AI",
+  "NumPy",
+  "NLP",
+  "PyTorch",
+  "Docker",
+  "Azure",
+  "TensorFlow",
+  "Spark",
+  "MySQL",
+  "Airflow",
+  "PostgreSQL",
+  "R",
+  "GCP",
+  "Hadoop",
+  "Scala",
+  "MongoDB"
+ ],
+ "top_skills": [
+  {
+   "skill": "SQL",
+   "demand_pct": 78.2
+  },
+  {
+   "skill": "Python",
+   "demand_pct": 61.3
+  },
+  {
+   "skill": "Excel",
+   "demand_pct": 50.5
+  },
+  {
+   "skill": "Power BI",
+   "demand_pct": 41.9
+  },
+  {
+   "skill": "Statistics",
+   "demand_pct": 36.4
+  },
+  {
+   "skill": "Data Visualization",
+   "demand_pct": 33.5
+  },
+  {
+   "skill": "Communication",
+   "demand_pct": 30.5
+  },
+  {
+   "skill": "Tableau",
+   "demand_pct": 25.9
+  },
+  {
+   "skill": "Pandas",
+   "demand_pct": 22.6
+  },
+  {
+   "skill": "Machine Learning",
+   "demand_pct": 21.6
+  },
+  {
+   "skill": "ETL",
+   "demand_pct": 20.0
+  },
+  {
+   "skill": "Git",
+   "demand_pct": 17.2
+  },
+  {
+   "skill": "Power Query",
+   "demand_pct": 14.5
+  },
+  {
+   "skill": "AWS",
+   "demand_pct": 14.3
+  },
+  {
+   "skill": "DAX",
+   "demand_pct": 14.1
+  }
+ ],
+ "role_skills": {
+  "Data Analyst": [
+   {
+    "skill": "SQL",
+    "demand_pct": 88.0
+   },
+   {
+    "skill": "Excel",
+    "demand_pct": 85.9
+   },
+   {
+    "skill": "Python",
+    "demand_pct": 70.2
+   },
+   {
+    "skill": "Power BI",
+    "demand_pct": 65.2
+   },
+   {
+    "skill": "Data Visualization",
+    "demand_pct": 60.6
+   },
+   {
+    "skill": "Statistics",
+    "demand_pct": 56.6
+   },
+   {
+    "skill": "Communication",
+    "demand_pct": 50.4
+   },
+   {
+    "skill": "Tableau",
+    "demand_pct": 44.6
+   },
+   {
+    "skill": "Pandas",
+    "demand_pct": 39.7
+   },
+   {
+    "skill": "MySQL",
+    "demand_pct": 21.4
+   },
+   {
+    "skill": "Power Query",
+    "demand_pct": 20.6
+   },
+   {
+    "skill": "DAX",
+    "demand_pct": 20.3
+   },
+   {
+    "skill": "ETL",
+    "demand_pct": 16.6
+   },
+   {
+    "skill": "Git",
+    "demand_pct": 10.5
+   },
+   {
+    "skill": "Generative AI",
+    "demand_pct": 9.5
+   }
+  ],
+  "Business Analyst": [
+   {
+    "skill": "Excel",
+    "demand_pct": 84.0
+   },
+   {
+    "skill": "Communication",
+    "demand_pct": 74.0
+   },
+   {
+    "skill": "SQL",
+    "demand_pct": 71.2
+   },
+   {
+    "skill": "Power BI",
+    "demand_pct": 56.7
+   },
+   {
+    "skill": "Tableau",
+    "demand_pct": 39.3
+   },
+   {
+    "skill": "Data Visualization",
+    "demand_pct": 38.7
+   },
+   {
+    "skill": "Python",
+    "demand_pct": 31.6
+   },
+   {
+    "skill": "Statistics",
+    "demand_pct": 30.0
+   },
+   {
+    "skill": "Power Query",
+    "demand_pct": 14.7
+   }
+  ],
+  "Data Scientist": [
+   {
+    "skill": "Python",
+    "demand_pct": 95.8
+   },
+   {
+    "skill": "Machine Learning",
+    "demand_pct": 88.5
+   },
+   {
+    "skill": "Statistics",
+    "demand_pct": 75.6
+   },
+   {
+    "skill": "SQL",
+    "demand_pct": 69.6
+   },
+   {
+    "skill": "Pandas",
+    "demand_pct": 60.1
+   },
+   {
+    "skill": "Scikit-learn",
+    "demand_pct": 58.7
+   },
+   {
+    "skill": "NumPy",
+    "demand_pct": 49.7
+   },
+   {
+    "skill": "Deep Learning",
+    "demand_pct": 40.0
+   },
+   {
+    "skill": "NLP",
+    "demand_pct": 31.2
+   },
+   {
+    "skill": "Git",
+    "demand_pct": 30.8
+   },
+   {
+    "skill": "Generative AI",
+    "demand_pct": 27.4
+   },
+   {
+    "skill": "TensorFlow",
+    "demand_pct": 26.5
+   },
+   {
+    "skill": "PyTorch",
+    "demand_pct": 26.0
+   },
+   {
+    "skill": "AWS",
+    "demand_pct": 24.9
+   },
+   {
+    "skill": "R",
+    "demand_pct": 19.7
+   },
+   {
+    "skill": "Power BI",
+    "demand_pct": 1.0
+   }
+  ],
+  "BI Developer": [
+   {
+    "skill": "SQL",
+    "demand_pct": 86.0
+   },
+   {
+    "skill": "Power BI",
+    "demand_pct": 79.8
+   },
+   {
+    "skill": "DAX",
+    "demand_pct": 58.5
+   },
+   {
+    "skill": "Excel",
+    "demand_pct": 55.5
+   },
+   {
+    "skill": "Data Visualization",
+    "demand_pct": 54.3
+   },
+   {
+    "skill": "ETL",
+    "demand_pct": 50.0
+   },
+   {
+    "skill": "Data Warehousing",
+    "demand_pct": 46.8
+   },
+   {
+    "skill": "Power Query",
+    "demand_pct": 39.7
+   },
+   {
+    "skill": "Tableau",
+    "demand_pct": 33.0
+   },
+   {
+    "skill": "Azure",
+    "demand_pct": 25.1
+   },
+   {
+    "skill": "Python",
+    "demand_pct": 1.5
+   }
+  ],
+  "Data Engineer": [
+   {
+    "skill": "SQL",
+    "demand_pct": 89.6
+   },
+   {
+    "skill": "Python",
+    "demand_pct": 81.8
+   },
+   {
+    "skill": "ETL",
+    "demand_pct": 69.2
+   },
+   {
+    "skill": "Spark",
+    "demand_pct": 60.0
+   },
+   {
+    "skill": "AWS",
+    "demand_pct": 53.9
+   },
+   {
+    "skill": "Data Warehousing",
+    "demand_pct": 50.2
+   },
+   {
+    "skill": "Git",
+    "demand_pct": 41.1
+   },
+   {
+    "skill": "Airflow",
+    "demand_pct": 39.0
+   },
+   {
+    "skill": "Azure",
+    "demand_pct": 36.0
+   },
+   {
+    "skill": "Docker",
+    "demand_pct": 31.7
+   },
+   {
+    "skill": "PostgreSQL",
+    "demand_pct": 28.7
+   },
+   {
+    "skill": "GCP",
+    "demand_pct": 22.5
+   },
+   {
+    "skill": "Hadoop",
+    "demand_pct": 19.4
+   },
+   {
+    "skill": "Scala",
+    "demand_pct": 15.8
+   },
+   {
+    "skill": "MongoDB",
+    "demand_pct": 15.0
+   }
+  ],
+  "Machine Learning Engineer": [
+   {
+    "skill": "Python",
+    "demand_pct": 95.2
+   },
+   {
+    "skill": "Machine Learning",
+    "demand_pct": 84.9
+   },
+   {
+    "skill": "Deep Learning",
+    "demand_pct": 54.5
+   },
+   {
+    "skill": "Docker",
+    "demand_pct": 49.5
+   },
+   {
+    "skill": "Git",
+    "demand_pct": 48.8
+   },
+   {
+    "skill": "SQL",
+    "demand_pct": 44.7
+   },
+   {
+    "skill": "PyTorch",
+    "demand_pct": 43.7
+   },
+   {
+    "skill": "AWS",
+    "demand_pct": 43.5
+   },
+   {
+    "skill": "Scikit-learn",
+    "demand_pct": 40.6
+   },
+   {
+    "skill": "Generative AI",
+    "demand_pct": 40.2
+   },
+   {
+    "skill": "TensorFlow",
+    "demand_pct": 37.8
+   },
+   {
+    "skill": "NLP",
+    "demand_pct": 34.4
+   },
+   {
+    "skill": "Power Query",
+    "demand_pct": 1.0
+   }
+  ]
+ },
+ "role_stats": {
+  "Data Analyst": {
+   "postings": 2401,
+   "avg_salary": 9.3
+  },
+  "Business Analyst": {
+   "postings": 1574,
+   "avg_salary": 9.4
+  },
+  "Data Scientist": {
+   "postings": 1337,
+   "avg_salary": 12.2
+  },
+  "BI Developer": {
+   "postings": 1007,
+   "avg_salary": 10.1
+  },
+  "Data Engineer": {
+   "postings": 941,
+   "avg_salary": 12.7
+  },
+  "Machine Learning Engineer": {
+   "postings": 584,
+   "avg_salary": 14.6
+  }
+ },
+ "salary_by_role": [
+  {
+   "role": "Machine Learning Engineer",
+   "postings": 584,
+   "avg_salary": 14.6,
+   "median_salary": 11.6
+  },
+  {
+   "role": "Data Engineer",
+   "postings": 941,
+   "avg_salary": 12.7,
+   "median_salary": 10.0
+  },
+  {
+   "role": "Data Scientist",
+   "postings": 1337,
+   "avg_salary": 12.2,
+   "median_salary": 10.0
+  },
+  {
+   "role": "BI Developer",
+   "postings": 1007,
+   "avg_salary": 10.1,
+   "median_salary": 7.8
+  },
+  {
+   "role": "Business Analyst",
+   "postings": 1574,
+   "avg_salary": 9.4,
+   "median_salary": 7.9
+  },
+  {
+   "role": "Data Analyst",
+   "postings": 2401,
+   "avg_salary": 9.3,
+   "median_salary": 7.0
+  }
+ ],
+ "salary_by_level": [
+  {
+   "experience_level": "Fresher",
+   "postings": 1686,
+   "avg_salary": 4.1
+  },
+  {
+   "experience_level": "Junior",
+   "postings": 2455,
+   "avg_salary": 7.1
+  },
+  {
+   "experience_level": "Mid",
+   "postings": 2209,
+   "avg_salary": 13.1
+  },
+  {
+   "experience_level": "Senior",
+   "postings": 1176,
+   "avg_salary": 22.6
+  }
+ ],
+ "jobs_by_city": [
+  {
+   "city": "Bengaluru",
+   "postings": 2209,
+   "avg_salary": 11.8
+  },
+  {
+   "city": "Hyderabad",
+   "postings": 1055,
+   "avg_salary": 11.0
+  },
+  {
+   "city": "Delhi NCR",
+   "postings": 1010,
+   "avg_salary": 10.8
+  },
+  {
+   "city": "Pune",
+   "postings": 922,
+   "avg_salary": 9.4
+  },
+  {
+   "city": "Mumbai",
+   "postings": 865,
+   "avg_salary": 11.2
+  },
+  {
+   "city": "Remote",
+   "postings": 720,
+   "avg_salary": 9.9
+  },
+  {
+   "city": "Chennai",
+   "postings": 653,
+   "avg_salary": 9.7
+  },
+  {
+   "city": "Kolkata",
+   "postings": 257,
+   "avg_salary": 9.4
+  },
+  {
+   "city": "Ahmedabad",
+   "postings": 153,
+   "avg_salary": 8.9
+  }
+ ],
+ "level_mix": [
+  {
+   "experience_level": "Fresher",
+   "postings": 1686
+  },
+  {
+   "experience_level": "Junior",
+   "postings": 2455
+  },
+  {
+   "experience_level": "Mid",
+   "postings": 2209
+  },
+  {
+   "experience_level": "Senior",
+   "postings": 1176
+  }
+ ],
+ "skills_by_level": {
+  "Fresher": [
+   {
+    "skill": "SQL",
+    "demand_pct": 79.1
+   },
+   {
+    "skill": "Python",
+    "demand_pct": 63.0
+   },
+   {
+    "skill": "Excel",
+    "demand_pct": 53.1
+   },
+   {
+    "skill": "Power BI",
+    "demand_pct": 45.6
+   },
+   {
+    "skill": "Statistics",
+    "demand_pct": 37.1
+   },
+   {
+    "skill": "Data Visualization",
+    "demand_pct": 36.7
+   },
+   {
+    "skill": "Communication",
+    "demand_pct": 30.1
+   },
+   {
+    "skill": "Tableau",
+    "demand_pct": 26.9
+   }
+  ],
+  "Junior": [
+   {
+    "skill": "SQL",
+    "demand_pct": 77.4
+   },
+   {
+    "skill": "Python",
+    "demand_pct": 60.7
+   },
+   {
+    "skill": "Excel",
+    "demand_pct": 50.5
+   },
+   {
+    "skill": "Power BI",
+    "demand_pct": 41.0
+   },
+   {
+    "skill": "Statistics",
+    "demand_pct": 36.7
+   },
+   {
+    "skill": "Data Visualization",
+    "demand_pct": 33.0
+   },
+   {
+    "skill": "Communication",
+    "demand_pct": 31.2
+   },
+   {
+    "skill": "Tableau",
+    "demand_pct": 25.9
+   }
+  ],
+  "Mid": [
+   {
+    "skill": "SQL",
+    "demand_pct": 77.2
+   },
+   {
+    "skill": "Python",
+    "demand_pct": 59.3
+   },
+   {
+    "skill": "Excel",
+    "demand_pct": 49.3
+   },
+   {
+    "skill": "Power BI",
+    "demand_pct": 40.4
+   },
+   {
+    "skill": "Statistics",
+    "demand_pct": 34.9
+   },
+   {
+    "skill": "Data Visualization",
+    "demand_pct": 32.8
+   },
+   {
+    "skill": "Communication",
+    "demand_pct": 30.6
+   },
+   {
+    "skill": "Tableau",
+    "demand_pct": 26.2
+   }
+  ],
+  "Senior": [
+   {
+    "skill": "SQL",
+    "demand_pct": 80.4
+   },
+   {
+    "skill": "Python",
+    "demand_pct": 62.9
+   },
+   {
+    "skill": "Excel",
+    "demand_pct": 49.0
+   },
+   {
+    "skill": "Power BI",
+    "demand_pct": 41.9
+   },
+   {
+    "skill": "Statistics",
+    "demand_pct": 36.2
+   },
+   {
+    "skill": "Data Visualization",
+    "demand_pct": 31.0
+   },
+   {
+    "skill": "Communication",
+    "demand_pct": 29.8
+   },
+   {
+    "skill": "Tableau",
+    "demand_pct": 25.2
+   }
+  ]
+ }
+}

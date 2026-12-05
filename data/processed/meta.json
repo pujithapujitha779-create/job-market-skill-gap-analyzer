@@ -1,0 +1,13 @@
+{
+  "source": "Synthetic sample data (not real statistics)",
+  "synthetic": true,
+  "cleaning_report": {
+    "rows_raw": 8240,
+    "dropped_unknown_role": 0,
+    "dropped_no_skills": 157,
+    "dropped_duplicates": 239,
+    "missing_salary": 897,
+    "missing_experience": 318,
+    "rows_clean": 7844
+  }
+}

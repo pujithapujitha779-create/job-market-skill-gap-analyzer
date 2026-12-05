@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Market Intelligence</title>
+<meta name="description" content="Explore in-demand data skills and check your own skill gap for a target role.">
+<style>
+:root {
+  --bg: #f6f7fb; --card: #ffffff; --ink: #14172a; --muted: #5b6280; --line: #e3e6f0;
+  --accent: #2f5bea; --accent-soft: #e8eeff; --good: #0f9d6b; --warn: #d97706; --bad: #d64545;
+  --track: #e9ecf6; --shadow: 0 1px 2px rgba(20,23,42,.06), 0 6px 20px rgba(20,23,42,.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1120; --card: #171b30; --ink: #eceffa; --muted: #98a0c0; --line: #262c49;
+    --accent: #7c9cff; --accent-soft: #232c55; --good: #35c58f; --warn: #f0a23a; --bad: #ef7676;
+    --track: #232844; --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 48px; }
+header { padding: 28px 0 8px; }
+h1 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); margin: 0 0 6px; letter-spacing: -.01em; }
+.sub { color: var(--muted); margin: 0; }
+.notice { margin: 16px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--accent-soft);
+  border: 1px solid var(--line); font-size: .9rem; }
+nav { display: flex; gap: 6px; flex-wrap: wrap; margin: 20px 0 16px; }
+nav button { border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 8px 14px;
+  border-radius: 999px; font: inherit; font-size: .92rem; cursor: pointer; }
+nav button[aria-selected="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+nav button:focus-visible, .chip:focus-visible, select:focus-visible, .reset:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+section[hidden] { display: none; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin-bottom: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); }
+.card h2 { font-size: 1rem; margin: 0 0 14px; }
+.kpi .v { font-size: 1.6rem; font-weight: 700; letter-spacing: -.01em; }
+.kpi .l { color: var(--muted); font-size: .85rem; }
+.bar { display: grid; grid-template-columns: minmax(90px, 180px) 1fr 54px; gap: 10px; align-items: center; margin: 8px 0; font-size: .9rem; }
+.bar .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .track { height: 10px; border-radius: 99px; background: var(--track); overflow: hidden; }
+.bar .fill { height: 100%; border-radius: 99px; background: var(--accent); }
+.bar .fill.good { background: var(--good); } .bar .fill.warn { background: var(--warn); }
+.bar .num { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+label { font-size: .88rem; color: var(--muted); display: block; margin-bottom: 6px; }
+select { width: 100%; max-width: 340px; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink); font: inherit; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.chip { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px;
+  padding: 6px 12px; font: inherit; font-size: .88rem; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--good); border-color: var(--good); color: #fff; }
+.row { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; justify-content: space-between; }
+.reset { border: 0; background: none; color: var(--accent); cursor: pointer; font: inherit; font-size: .9rem; padding: 6px; }
+.score { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 8px; }
+.score .v { font-size: 2rem; font-weight: 700; }
+.ok { color: var(--good); } .no { color: var(--bad); }
+.reco { margin-top: 10px; padding: 12px 14px; border-radius: 10px; background: var(--accent-soft); }
+.pill { display: inline-block; padding: 2px 10px; margin: 2px 4px 2px 0; border-radius: 99px; background: var(--card);
+  border: 1px solid var(--line); font-size: .85rem; }
+footer { margin-top: 28px; color: var(--muted); font-size: .85rem; }
+@media (max-width: 520px) { .bar { grid-template-columns: 90px 1fr 46px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Job Market Intelligence &amp; Skill Gap Analyzer</h1>
+    <p class="sub">See which skills employers ask for, then check how your own skills compare for a target role.</p>
+    <div class="notice" id="notice"></div>
+  </header>
+
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" aria-selected="true" data-tab="overview">Overview</button>
+    <button role="tab" aria-selected="false" data-tab="skills">Skills in demand</button>
+    <button role="tab" aria-selected="false" data-tab="salary">Salary &amp; cities</button>
+    <button role="tab" aria-selected="false" data-tab="gap">Skill gap analyzer</button>
+  </nav>
+
+  <section id="overview">
+    <div class="kpis" id="kpis"></div>
+    <div class="grid">
+      <div class="card"><h2>Top 10 skills (% of postings)</h2><div id="ov-skills"></div></div>
+      <div class="card"><h2>Postings by role</h2><div id="ov-roles"></div></div>
+      <div class="card"><h2>Postings by experience level</h2><div id="ov-levels"></div></div>
+    </div>
+  </section>
+
+  <section id="skills" hidden>
+    <div class="card" style="margin-bottom:16px">
+      <label for="skill-role">Role</label>
+      <select id="skill-role"></select>
+    </div>
+    <div class="card"><h2 id="skills-title">Most demanded skills</h2><div id="skills-bars"></div></div>
+  </section>
+
+  <section id="salary" hidden>
+    <div class="grid">
+      <div class="card"><h2>Average salary by role (LPA)</h2><div id="sal-role"></div></div>
+      <div class="card"><h2>Average salary by experience (LPA)</h2><div id="sal-level"></div></div>
+      <div class="card"><h2>Job postings by city</h2><div id="cities"></div></div>
+    </div>
+  </section>
+
+  <section id="gap" hidden>
+    <div class="card" style="margin-bottom:16px">
+      <div class="row">
+        <div style="flex:1;min-width:220px">
+          <label for="gap-role">Target role</label>
+          <select id="gap-role"></select>
+        </div>
+        <button class="reset" id="reset" type="button">Clear my skills</button>
+      </div>
+      <label style="margin-top:16px">Tap the skills you already have</label>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="card" id="gap-result" aria-live="polite"></div>
+  </section>
+
+  <footer id="footer"></footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var D = window.JOB_DATA;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function fmt(n) { return n == null ? "n/a" : Number(n).toLocaleString("en-IN"); }
+
+  function bars(target, items, opts) {
+    opts = opts || {};
+    var box = $(target); box.textContent = "";
+    var max = opts.max || Math.max.apply(null, items.map(function (i) { return i.value || 0; }).concat([1]));
+    items.forEach(function (it) {
+      var row = el("div", "bar");
+      row.appendChild(el("span", "name", it.label));
+      var track = el("div", "track"), fill = el("div", "fill" + (opts.cls ? " " + opts.cls : ""));
+      fill.style.width = Math.max(0, Math.min(100, (it.value || 0) / max * 100)) + "%";
+      track.appendChild(fill); row.appendChild(track);
+      row.appendChild(el("span", "num", it.text != null ? it.text : String(it.value)));
+      box.appendChild(row);
+    });
+    if (!items.length) box.appendChild(el("p", "sub", "No data."));
+  }
+
+  /* ---------- header, footer ---------- */
+  $("notice").textContent = "Data source: " + D.meta.source + (/synthetic/i.test(D.meta.source)
+    ? ". This is demo data, so the numbers are illustrative and not real market statistics." : ".");
+  $("footer").textContent = "Built with Python, Pandas and SQL. " + fmt(D.meta.rows) + " postings analysed. Generated " + D.meta.generated + ".";
+
+  /* ---------- tabs ---------- */
+  var tabs = document.querySelectorAll("nav button");
+  tabs.forEach(function (b) {
+    b.addEventListener("click", function () {
+      tabs.forEach(function (t) { t.setAttribute("aria-selected", t === b ? "true" : "false"); });
+      ["overview", "skills", "salary", "gap"].forEach(function (id) { $(id).hidden = id !== b.dataset.tab; });
+    });
+  });
+
+  /* ---------- overview ---------- */
+  var k = D.kpis;
+  [["Job postings", fmt(k.postings)], ["Companies", fmt(k.companies)], ["Roles", k.roles], ["Cities", k.cities],
+   ["Avg salary (LPA)", k.avg_salary_lpa == null ? "n/a" : k.avg_salary_lpa]].forEach(function (p) {
+    var c = el("div", "card kpi"); c.appendChild(el("div", "v", String(p[1]))); c.appendChild(el("div", "l", p[0]));
+    $("kpis").appendChild(c);
+  });
+  bars("ov-skills", D.top_skills.slice(0, 10).map(function (s) { return { label: s.skill, value: s.demand_pct, text: s.demand_pct + "%" }; }), { max: 100 });
+  bars("ov-roles", D.roles.map(function (r) { return { label: r, value: D.role_stats[r].postings, text: fmt(D.role_stats[r].postings) }; }), { cls: "good" });
+  bars("ov-levels", D.level_mix.map(function (l) { return { label: l.experience_level, value: l.postings, text: fmt(l.postings) }; }), { cls: "warn" });
+
+  /* ---------- skills tab ---------- */
+  var sel = $("skill-role");
+  ["All roles"].concat(D.roles).forEach(function (r) { var o = el("option", "", r); o.value = r; sel.appendChild(o); });
+  function renderSkills() {
+    var role = sel.value;
+    var list = role === "All roles" ? D.top_skills : D.role_skills[role].slice(0, 20);
+    $("skills-title").textContent = "Most demanded skills: " + role;
+    bars("skills-bars", list.map(function (s) { return { label: s.skill, value: s.demand_pct, text: s.demand_pct + "%" }; }), { max: 100 });
+  }
+  sel.addEventListener("change", renderSkills); renderSkills();
+
+  /* ---------- salary & cities ---------- */
+  bars("sal-role", D.salary_by_role.filter(function (r) { return r.avg_salary != null; })
+    .map(function (r) { return { label: r.role, value: r.avg_salary, text: r.avg_salary }; }), { cls: "good" });
+  bars("sal-level", D.salary_by_level.filter(function (r) { return r.avg_salary != null; })
+    .map(function (r) { return { label: r.experience_level, value: r.avg_salary, text: r.avg_salary }; }), { cls: "good" });
+  bars("cities", D.jobs_by_city.map(function (c) { return { label: c.city, value: c.postings, text: fmt(c.postings) }; }), { cls: "warn" });
+
+  /* ---------- skill gap analyzer ---------- */
+  var gapRole = $("gap-role"), have = {};
+  D.roles.forEach(function (r) { var o = el("option", "", r); o.value = r; gapRole.appendChild(o); });
+  ["Excel", "SQL", "Python"].forEach(function (s) { have[s] = true; });
+
+  D.all_skills.forEach(function (s) {
+    var b = el("button", "chip", s); b.type = "button";
+    b.setAttribute("aria-pressed", have[s] ? "true" : "false");
+    b.addEventListener("click", function () {
+      have[s] = !have[s]; b.setAttribute("aria-pressed", have[s] ? "true" : "false"); renderGap();
+    });
+    $("chips").appendChild(b);
+  });
+  $("reset").addEventListener("click", function () {
+    have = {};
+    document.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+    renderGap();
+  });
+
+  function renderGap() {
+    var role = gapRole.value, TOP = 10;
+    var top = D.role_skills[role].slice(0, TOP);
+    var got = top.filter(function (s) { return have[s.skill]; });
+    var miss = top.filter(function (s) { return !have[s.skill]; });
+    var totalDemand = top.reduce(function (a, s) { return a + s.demand_pct; }, 0);
+    var gotDemand = got.reduce(function (a, s) { return a + s.demand_pct; }, 0);
+    var match = Math.round(got.length / top.length * 100), weighted = Math.round(gotDemand / totalDemand * 100);
+
+    var box = $("gap-result"); box.textContent = "";
+    var score = el("div", "score");
+    [[match + "%", "of the top " + top.length + " skills you have"], [weighted + "%", "demand-weighted match"]].forEach(function (p) {
+      var d = el("div"); d.appendChild(el("div", "v", p[0])); d.appendChild(el("div", "sub", p[1])); score.appendChild(d);
+    });
+    box.appendChild(score);
+
+    var g = el("div", "grid");
+    var c1 = el("div"); c1.appendChild(el("h2", "ok", "You have (" + got.length + ")"));
+    var b1 = el("div"); b1.id = "gap-have"; c1.appendChild(b1);
+    var c2 = el("div"); c2.appendChild(el("h2", "no", "Missing (" + miss.length + ")"));
+    var b2 = el("div"); b2.id = "gap-miss"; c2.appendChild(b2);
+    g.appendChild(c1); g.appendChild(c2); box.appendChild(g);
+    bars("gap-have", got.map(function (s) { return { label: s.skill, value: s.demand_pct, text: s.demand_pct + "%" }; }), { max: 100, cls: "good" });
+    bars("gap-miss", miss.map(function (s) { return { label: s.skill, value: s.demand_pct, text: s.demand_pct + "%" }; }), { max: 100, cls: "warn" });
+
+    var reco = el("div", "reco");
+    if (miss.length) {
+      reco.appendChild(el("strong", "", "Learn in this order: "));
+      miss.slice(0, 5).forEach(function (s, i) { reco.appendChild(el("span", "pill", (i + 1) + ". " + s.skill)); });
+    } else {
+      reco.appendChild(el("strong", "", "You have all of the top " + top.length + " skills for this role."));
+    }
+    box.appendChild(reco);
+    box.appendChild(el("p", "sub", "Based on " + fmt(D.role_stats[role].postings) + " " + role + " postings. Demand % is the share of postings asking for the skill."));
+  }
+  gapRole.addEventListener("change", renderGap); renderGap();
+})();
+</script>
+</body>
+</html>

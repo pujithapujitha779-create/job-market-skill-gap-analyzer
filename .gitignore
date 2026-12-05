@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+.vscode/
+# generated database (rebuild with: python -m src.pipeline)
+data/job_market.db
+# large real datasets you download yourself
+data/raw/job_postings_real.csv
+*.zip
